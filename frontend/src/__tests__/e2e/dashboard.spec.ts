@@ -12,7 +12,7 @@ test.describe("Dashboard", () => {
   test("all 7 tab buttons are visible", async ({ page }) => {
     const tabs = ["Generate", "Gallery", "Pipeline", "Data & RAG", "ML Metrics", "Observatory", "Agent"];
     for (const tab of tabs) {
-      await expect(page.getByRole("button", { name: tab })).toBeVisible();
+      await expect(page.getByRole("tab", { name: tab })).toBeVisible();
     }
   });
 
@@ -21,13 +21,13 @@ test.describe("Dashboard", () => {
   });
 
   test("tab switching works - Gallery", async ({ page }) => {
-    await page.getByRole("button", { name: "Gallery" }).click();
+    await page.getByRole("tab", { name: "Gallery" }).click();
     await expect(page.getByTestId("gallery-search")).toBeVisible();
     await expect(page.getByTestId("prompt-input")).not.toBeVisible();
   });
 
   test("tab switching works - Pipeline", async ({ page }) => {
-    await page.getByRole("button", { name: "Pipeline" }).click();
+    await page.getByRole("tab", { name: "Pipeline" }).click();
     await expect(page.getByText("ML Pipeline")).toBeVisible();
   });
 
