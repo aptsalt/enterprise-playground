@@ -52,6 +52,7 @@ export function PipelineDiagram() {
       } catch {
         if (containerRef.current && !cancelled) {
           containerRef.current.innerHTML = '<p class="text-sm text-muted-foreground">Failed to load diagram</p>';
+          setRendered(true);
         }
       }
     }
@@ -66,9 +67,9 @@ export function PipelineDiagram() {
           <CardTitle className="text-sm">QLoRA Fine-Tuning Pipeline</CardTitle>
         </CardHeader>
         <CardContent>
-          <div ref={containerRef} className="flex justify-center overflow-x-auto py-4">
-            {!rendered && <p className="text-sm text-muted-foreground">Loading diagram...</p>}
-          </div>
+          {!rendered && <p className="py-4 text-center text-sm text-muted-foreground">Loading diagram...</p>}
+          {/* Mermaid writes into this element, so React must not render children inside it. */}
+          <div ref={containerRef} className="flex justify-center overflow-x-auto py-4" />
         </CardContent>
       </Card>
 
