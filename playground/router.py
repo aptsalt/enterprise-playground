@@ -39,6 +39,10 @@ class TaskType(str, Enum):
     COMPARE = "compare"         # Compare items → 3B (text) or 14B (visual)
     CHAT = "chat"               # General chat → 3B
 
+    @property
+    def needs_code_model(self) -> bool:
+        return self in (TaskType.GENERATE, TaskType.MODIFY)
+
 
 @dataclass
 class RoutedRequest:
@@ -126,15 +130,19 @@ def _keyword_classify(prompt: str) -> Optional[TaskType]:
         "playground", "interactive", "visualize", "visualization",
         "html", "demo", "walkthrough", "show me"
     ]
-    if any(s in p for s in generate_signals):
+    if any(s in p for s in generate_signals) or p.startswith(("make a ", "make an ")):
         # Check if it's a modification
         modify_signals = ["fix", "update", "change", "edit", "modify", "adjust", "tweak"]
         if any(s in p for s in modify_signals) and ("playground" in p or "pg-" in p):
             return TaskType.MODIFY
         return TaskType.GENERATE
 
+    # Direct modify signals: an edit verb at the start of the request
+    if p.startswith(("change ", "update ", "fix ", "edit ", "modify ", "adjust ", "tweak ")):
+        return TaskType.MODIFY
+
     # Direct explain signals
-    explain_signals = ["what is", "what are", "how does", "explain", "why", "tell me about", "define"]
+    explain_signals = ["what is", "what are", "what does", "how does", "explain", "why", "tell me about", "define"]
     if any(p.startswith(s) or s in p for s in explain_signals):
         return TaskType.EXPLAIN
 
@@ -183,7 +191,7 @@ class RequestRouter:
                 task_type, confidence = self._llm_classify(prompt)
 
         # Determine model and parameters
-        needs_html = task_type in (TaskType.GENERATE, TaskType.MODIFY)
+        needs_html = task_type.needs_code_model
 
         if needs_html:
             model = GENERATOR_MODEL
