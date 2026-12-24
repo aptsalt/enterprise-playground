@@ -113,7 +113,7 @@ export function useSSEGenerate(): SSEResult {
         }
       }
 
-      if (state === "streaming") setState("done");
+      setState((current) => (current === "streaming" ? "done" : current));
     } catch (err) {
       if ((err as Error).name !== "AbortError") {
         setState("error");

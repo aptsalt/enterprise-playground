@@ -6,7 +6,6 @@ import { ModelCard } from "@/components/metrics/model-card";
 import { MetricsGrid } from "@/components/metrics/metrics-grid";
 import { VramGauge } from "@/components/metrics/vram-gauge";
 import { ActivityLog } from "@/components/metrics/activity-log";
-import { FeatureInfoDialog } from "@/components/ui/feature-info-dialog";
 
 export function MetricsTab() {
   const { data } = useApiQuery(["metrics"], "/api/metrics", MetricsSchema, {
