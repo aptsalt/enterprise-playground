@@ -1,6 +1,8 @@
 # Enterprise Playground
 
-**Low-cost vibe coding for enterprise UI — train local LLMs on real banking interfaces, then let product managers generate production-quality UIs by describing what they want. Zero API costs. One GPU.**
+[![CI](https://github.com/aptsalt/enterprise-playground/actions/workflows/ci.yml/badge.svg)](https://github.com/aptsalt/enterprise-playground/actions/workflows/ci.yml)
+
+**A proof of concept for generating banking-style UI prototypes with local LLMs: capture real pages, retrieve them as context, and generate HTML from a plain-language description, with no per-token API fees.**
 
 | Generate | Gallery |
 |----------|---------|
@@ -16,66 +18,20 @@
 
 ---
 
-`Python` `TypeScript` `FastAPI` `Next.js` `Ollama` `ChromaDB` `UMAP` `Plotly` `QLoRA` `Playwright` `RTX 4090`
-
----
-
-## The Vision
-
-Enterprise UI development has long feedback loops. A single banking dashboard goes through days of design reviews, developer sprints, and stakeholder cycles — and that's *per feature*. The bottleneck isn't talent — it's the time between an idea and seeing it as a working prototype.
-
-**This POC collapses that loop:**
-
-### 1. Scrape → Train → Own
-
-Capture real enterprise UIs (banking workflows, dashboards, forms) with Playwright. Feed them into a local 14B parameter model. Fine-tune with QLoRA on your own data. Now your team has an AI assistant that *understands* your design system — and it never leaves your network.
-
-### 2. 10x the Output, Same Team
-
-Instead of one mockup per review cycle, generate 20 UI variations in the time it takes to write one ticket. PMs describe what they need — *"a transaction history table with filters and export"* — and explore options instantly. Designers focus on the hard UX problems, not pixel-pushing boilerplate.
-
-### 3. Collapse the Feedback Loop
-
-The idea-to-visual gap goes from days to seconds. Stakeholders see working HTML prototypes instead of static mockups. Iterate in real-time during the meeting, not after. The team spends less time waiting and more time making decisions that matter.
-
-### 4. Free Humans for Evolved Work
-
-When AI handles the repetitive UI scaffolding, your designers focus on UX strategy, accessibility, and complex interactions. Your developers build business logic, not boilerplate. The goal isn't fewer people — it's **higher-leverage work from the same team**.
-
-The architecture is built for where AI is heading:
-
-- **Today**: PMs generate UI drafts in seconds, iterate with the team in real-time
-- **Next**: Agents propose variations from the roadmap — humans pick the best direction
-- **Soon**: Agents handle scaffolding end-to-end — humans focus on strategy and polish
-
-### Why This POC Matters
-
-| Without | With Enterprise Playground |
-|---|---|
-| 1 mockup per review cycle | 20+ variations before the meeting ends |
-| Idea → visual: days of handoff | Idea → working HTML: seconds |
-| Designers pixel-push boilerplate | Designers focus on UX strategy & hard problems |
-| Developers write UI scaffolding | Developers build business logic & integrations |
-| Per-token cloud API fees | Unlimited local inference at $0/token |
-| Feedback loops span multiple sprints | Iterate live, ship the same day |
-
 ---
 
 ## Features
 
-| Feature | Description |
-|---------|-------------|
-| **Dual-Model Inference** | 14B code generator + 3B router running simultaneously on one GPU (10.5 GB VRAM) |
-| **SSE Streaming** | Real-time HTML generation streamed token-by-token to the browser |
-| **RAG Pipeline** | ChromaDB + nomic-embed-text embeddings (CPU-only, zero VRAM) enrich prompts with domain context |
-| **Semantic Caching** | SequenceMatcher-based dedup — identical prompts return instantly, saving 100% of tokens |
-| **Smart Routing** | Keyword + LLM classifier routes requests to the optimal model (3B for text, 14B for code) |
-| **Embedding Visualizer** | Interactive 2D/3D UMAP projections of RAG embeddings via Plotly.js with click-to-inspect |
-| **ChromaDB Inspector** | Chunk browser, type distributions, per-workflow analytics, similarity search |
-| **Storage Map** | Directory sizes, SQLite table counts, cache stats, proportional visualization |
-| **Web Scraper** | Playwright-based capture of banking workflow UIs with full-page screenshots |
-| **QLoRA Fine-Tuning** | LoRA r=32 training pipeline with dataset preparation, training, and Ollama deployment |
-| **8-Tab Dashboard** | Generate, Gallery, Pipeline, Data & RAG, Metrics, Observatory, Agent, Embeddings & Storage |
+- **Two local models via Ollama:** `qwen2.5-coder:14b` generates HTML; `qwen2.5:3b` handles routing, chat and context summarising.
+- **Routing:** keyword rules first, the 3B model for ambiguous requests.
+- **SSE streaming** of generated HTML.
+- **RAG:** ChromaDB with `nomic-embed-text` embeddings.
+- **Response cache:** exact and fuzzy string matching (`difflib.SequenceMatcher`), not embedding similarity.
+- **Scraper:** Playwright and BeautifulSoup capture of banking pages.
+- **QLoRA scripts:** dataset preparation, training (7B local and 14B cloud profiles), adapter merge and Ollama model creation.
+- **Two dashboards:** a FastAPI-rendered one with 8 tabs, and a Next.js one with 7 tabs.
+
+The app uses the stock Ollama models by default; a fine-tuned adapter has to be merged and selected with `GENERATOR_MODEL`.
 
 ---
 
@@ -108,7 +64,7 @@ HIT| MISS
    | +----+-----+
    |      v
    | +----------+
-   | |3B Compress| <-- Saves 30-50% input tokens
+   | |3B Compress| <-- summarises workflow context
    | +----+-----+
    |      v
    | +----------+
@@ -132,42 +88,30 @@ HIT| MISS
 
 ## Quick Start
 
-### 1. Start the backend
+Needs Python 3.12+, [Ollama](https://ollama.com), and for the Next.js dashboard Node 26 (see `frontend/.nvmrc`).
 
 ```bash
 pip install -r requirements.txt
 playwright install chromium
-ollama pull qwen2.5-coder:14b && ollama pull qwen2.5:3b
-python scripts/run.py serve
+ollama pull qwen2.5-coder:14b && ollama pull qwen2.5:3b && ollama pull nomic-embed-text
+python scripts/run.py serve        # http://localhost:8000
 ```
 
-### 2. Start the frontend (optional)
+Optional Next.js dashboard:
 
 ```bash
 cd frontend
-npm install
-npm run dev
+npm ci
+npm run dev                        # http://localhost:3000
 ```
 
-### 3. Open the dashboard
+Checks:
 
-- **Python dashboard**: http://localhost:8000
-- **Next.js frontend**: http://localhost:3000
-
----
-
-## Dashboard Tabs
-
-| Tab | Highlights |
-|-----|------------|
-| **1. Generate** | SSE streaming, prompt input, style selector, RAG context panel, recent playgrounds table |
-| **2. Gallery** | Live iframe previews (35% scale), search/filter/sort, CACHE and RAG badges |
-| **3. Pipeline** | 7-phase ML pipeline: Scrape > Map > Store > Route > Generate > Cache > Train |
-| **4. Data & RAG** | RAG ingest/clear/query tester, workflow browser, dataset preparation |
-| **5. ML Metrics** | Model comparison (14B vs 3B), VRAM gauge, cache rate, activity log |
-| **6. Observatory** | 4 sub-panels: RAG chunking, training lifecycle, adapter registry, pipeline diagram |
-| **7. Agent** | Trace timeline, model distribution, router methods, token economy, trace history |
-| **8. Embeddings & Storage** | UMAP 2D/3D scatter (Plotly.js), ChromaDB inspector, storage map |
+```bash
+pip install ruff
+ruff check . && pytest
+cd frontend && npm run typecheck && npm run lint && npm test
+```
 
 ---
 
@@ -234,7 +178,7 @@ enterprise-playground/
 |-- playground/                   # Generation Engine
 |   |-- generator.py              # Core 14B generator (SSE streaming)
 |   |-- router.py                 # Smart router (keyword + 3B LLM)
-|   |-- cache.py                  # Semantic caching
+|   |-- cache.py                  # Fuzzy prompt cache
 |   |-- rag.py                    # RAG pipeline (ChromaDB + nomic-embed-text)
 |   |-- metrics.py                # SQLite metrics collector
 |   |-- observatory.py            # ML observability
@@ -242,7 +186,7 @@ enterprise-playground/
 |   +-- generated/                # Output HTML files
 |
 |-- webapp/                       # FastAPI Backend
-|   |-- app.py                    # 30+ API endpoints, CORS, SSE
+|   |-- app.py                    # FastAPI endpoints, CORS, SSE
 |   +-- dashboard.py              # Python-rendered 8-tab dashboard
 |
 |-- fine_tuning/                  # QLoRA Training Pipeline
@@ -256,12 +200,13 @@ enterprise-playground/
 |   +-- runpod_setup.sh
 |
 |-- scripts/                      # CLI Entry Points
-|   |-- run.py                    # Main CLI (11 commands)
+|   |-- run.py                    # Main CLI
 |   +-- quickstart.py             # First-run automated setup
 |
 |-- tests/                        # Backend Tests
 |   |-- test_api.py
 |   |-- test_cache.py
+|   |-- test_rag.py
 |   +-- test_router.py
 |
 +-- docs/                         # Documentation
@@ -279,26 +224,10 @@ enterprise-playground/
 
 ## Tech Stack
 
-### Backend
-- **Python 3.11+** with FastAPI + Uvicorn
-- **Ollama** for local LLM inference (qwen2.5-coder:14b + qwen2.5:3b)
-- **ChromaDB** for vector storage + nomic-embed-text embeddings
-- **UMAP** for dimensionality reduction (embedding visualization)
-- **Plotly.js** for interactive 2D/3D scatter plots
-- **Playwright** + BeautifulSoup4 for web scraping
-- **PyTorch** + HuggingFace PEFT for QLoRA fine-tuning
-- **SQLite** for metrics and trace storage
-
-### Frontend
-- **Next.js 15** (App Router, TypeScript strict mode)
-- **Tailwind CSS** + **shadcn/ui** component library
-- **Zustand** for client state management
-- **TanStack Query** for server state + caching
-- **Zod** for runtime API response validation
-
-### Testing
-- **Vitest** for unit tests (schemas, store, utils, hooks)
-- **Playwright** for E2E dashboard tests
+- **Backend:** Python 3.12, FastAPI 0.168, Uvicorn, Ollama client 0.6, ChromaDB 1.5, UMAP, SQLite
+- **Fine-tuning:** PyTorch, Transformers, PEFT, TRL, bitsandbytes (`requirements-gpu.txt`)
+- **Frontend:** Next.js 16.5, React 19, TypeScript 6 (strict), Tailwind CSS 4, shadcn/ui, Zustand, TanStack Query, Zod 4
+- **Testing:** pytest, Vitest 5, Playwright, Storybook 11
 
 ---
 
@@ -313,22 +242,15 @@ All settings via `.env` (copy from `.env.example`):
 | `APP_PORT` | `8000` | Backend API port |
 | `OLLAMA_HOST` | `http://localhost:11434` | Ollama server URL |
 | `RAG_ENABLED` | `true` | Enable RAG pipeline |
-| `CACHE_ENABLED` | `true` | Enable semantic caching |
+| `CACHE_ENABLED` | `true` | Enable the prompt cache |
 | `CACHE_SIMILARITY_THRESHOLD` | `0.85` | Fuzzy match threshold |
 | `LORA_RANK` | `32` | LoRA fine-tuning rank |
 
 ---
 
-## Results
+## Fine-tuning notes
 
-| Metric | Value |
-|--------|-------|
-| **Router Accuracy** | 95.8% correct task classification |
-| **Training Loss** | 2.85 -> 0.42 (85% reduction over 3 epochs) |
-| **VRAM Budget** | 10.5 GB / 16 GB (65.6% utilization) |
-| **Cache Savings** | ~35% hit rate, 0 tokens per cached request |
-| **RAG Injection** | 3 chunks avg, improves domain accuracy |
-| **Generation Speed** | ~2-4s for full HTML playground (streaming) |
+[`docs/RESULTS.md`](docs/RESULTS.md) records one QLoRA run on `Qwen2.5-Coder-7B-Instruct` with 194 training examples. The dataset, adapter and training state are not committed, so its numbers cannot be reproduced from this repository.
 
 ---
 
@@ -338,18 +260,13 @@ All settings via `.env` (copy from `.env.example`):
 docker compose -f deployment/docker-compose.yml up -d
 ```
 
-Starts: Ollama server (GPU), FastAPI backend, model auto-pull.
+Starts an Ollama server (GPU) and the FastAPI backend.
 
 ---
 
 ## Hardware
 
-| Component | Requirement |
-|-----------|-------------|
-| **GPU** | NVIDIA RTX 4090 (16 GB VRAM) |
-| **RAM** | 32 GB system memory |
-| **Storage** | 20 GB (models + app) |
-| **Fine-tuning** | Cloud GPU: A100 80GB ($1-2/hr on RunPod) |
+Developed for an RTX 4090 laptop GPU (16 GB VRAM). The default two-model setup is configured to fit in that budget.
 
 ---
 
