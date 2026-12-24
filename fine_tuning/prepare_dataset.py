@@ -319,7 +319,7 @@ def main(min_quality: int, fmt: str, split_ratio: float, augment: bool):
     info_path = DATA_DIR / "dataset_info.json"
     info_path.write_text(json.dumps(info, indent=2), encoding="utf-8")
 
-    console.print(f"\n[bold green]Dataset prepared![/bold green]")
+    console.print("\n[bold green]Dataset prepared![/bold green]")
     console.print(f"  Train: {train_path} ({len(train_data)} examples)")
     console.print(f"  Val: {val_path} ({len(val_data)} examples)")
     console.print(f"  Info: {info_path}")

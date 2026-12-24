@@ -48,9 +48,9 @@ def main():
     env_example = Path(__file__).parent.parent / ".env.example"
     if not env_file.exists() and env_example.exists():
         shutil.copy(env_example, env_file)
-        print(f"  Created .env from .env.example")
+        print("  Created .env from .env.example")
     else:
-        print(f"  .env already exists")
+        print("  .env already exists")
 
     # 5. Ollama + models
     print("\n[5/5] Checking Ollama + models...")
@@ -71,9 +71,9 @@ def main():
                 print(f"  {model}: not found")
                 print(f"    Run: ollama pull {model}")
 
-        print(f"\n  VRAM budget:")
+        print("\n  VRAM budget:")
         print(f"    {ROUTER_MODEL} (~2GB) + {GENERATOR_MODEL} (~8.5GB) = ~10.5GB")
-        print(f"    Remaining for KV cache: ~5.5GB")
+        print("    Remaining for KV cache: ~5.5GB")
     else:
         print("  Ollama not installed: https://ollama.com")
 

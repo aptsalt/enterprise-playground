@@ -23,7 +23,7 @@ import re
 import sys
 from pathlib import Path
 from datetime import datetime
-from urllib.parse import urljoin, urlparse
+from urllib.parse import urljoin
 
 import click
 from playwright.async_api import async_playwright, Page, Browser, BrowserContext
@@ -503,7 +503,7 @@ class TDScraper:
         index_path = STRUCTURED_DIR / "_index.json"
         index_path.write_text(json.dumps(index, indent=2), encoding="utf-8")
 
-        console.print(f"\n[bold green]Scraping complete![/bold green]")
+        console.print("\n[bold green]Scraping complete![/bold green]")
         console.print(f"  Pages captured: {self.pages_captured}")
         console.print(f"  Errors: {len(self.errors)}")
         console.print(f"  Index saved: {index_path}")

@@ -14,14 +14,13 @@ Run:
 
 import asyncio
 import json
-import subprocess
 import sys
 import time
 from pathlib import Path
 from datetime import datetime
 from typing import Optional
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
@@ -34,10 +33,7 @@ from config import (
     ROOT_DIR, ADAPTERS_DIR, CACHE_DIR, CHROMA_DIR,
 )
 from playground.generator import PlaygroundGenerator
-from playground.rag import RAGStore
-from playground.metrics import MetricsCollector
 from playground.observatory import MLObservatory
-from playground.agent_tracer import AgentTracer
 from fine_tuning.prepare_dataset import collect_examples, create_training_dataset, _save_jsonl, _quality_distribution
 
 app = FastAPI(title="Enterprise Playground", version="2.0.1")

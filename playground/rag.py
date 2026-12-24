@@ -153,7 +153,7 @@ class RAGStore:
                     chunks_added += 1
 
                 ingested += 1
-            except Exception as e:
+            except Exception:
                 continue
 
         return {

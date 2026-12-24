@@ -164,7 +164,7 @@ def train_with_trl(
     model.save_pretrained(str(adapter_path))
     tokenizer.save_pretrained(str(adapter_path))
 
-    console.print(f"\n[bold green]Training complete![/bold green]")
+    console.print("\n[bold green]Training complete![/bold green]")
     console.print(f"  Adapter saved to: {adapter_path}")
     console.print(f"  To merge: python -m fine_tuning.merge_adapter --adapter {adapter_path}")
 
@@ -242,7 +242,7 @@ def generate_llamafactory_config(
 
     console.print(f"[green]LLaMA-Factory config saved: {config_path}[/green]")
     console.print(f"  Run: llamafactory-cli train {config_path}")
-    console.print(f"  Or:  llamafactory-cli webui  (for the web interface)")
+    console.print("  Or:  llamafactory-cli webui  (for the web interface)")
 
     return config_path
 

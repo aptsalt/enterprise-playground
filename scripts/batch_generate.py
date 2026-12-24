@@ -22,7 +22,7 @@ from rich.console import Console
 from rich.progress import Progress, SpinnerColumn, TextColumn, BarColumn, TimeRemainingColumn
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
-from config import STRUCTURED_DIR, GENERATED_DIR, WORKFLOW_CATEGORIES
+from config import STRUCTURED_DIR, GENERATED_DIR
 from playground.generator import PlaygroundGenerator
 
 console = Console()
@@ -280,7 +280,7 @@ async def run_batch(
     report_path = GENERATED_DIR / "_batch_report.json"
     report_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
 
-    console.print(f"\n[bold green]Batch complete![/bold green]")
+    console.print("\n[bold green]Batch complete![/bold green]")
     console.print(f"  Generated: {len(results)}")
     console.print(f"  Errors: {len(errors)}")
     console.print(f"  Report: {report_path}")
