@@ -121,7 +121,7 @@ def _infer_user_action(page: dict, step_index: int) -> str:
     """Infer what the user does on this page."""
     forms = page.get("forms", [])
     cards = page.get("cards", [])
-    ctas = [l for l in page.get("links", []) if l.get("is_cta")]
+    ctas = [link for link in page.get("links", []) if link.get("is_cta")]
 
     if forms:
         field_names = [f.get("label") or f.get("name") for form in forms for f in form.get("fields", [])]
@@ -157,7 +157,7 @@ def build_workflow_with_llm(category: str, pages: list[dict]) -> dict:
             "headings": [h["text"] for h in page.get("headings", [])[:5]],
             "cards_count": len(page.get("cards", [])),
             "forms_count": len(page.get("forms", [])),
-            "cta_buttons": [l["label"] for l in page.get("links", []) if l.get("is_cta")][:5],
+            "cta_buttons": [link["label"] for link in page.get("links", []) if link.get("is_cta")][:5],
         }
         page_summaries.append(summary)
 

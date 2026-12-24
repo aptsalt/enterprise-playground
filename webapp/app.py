@@ -52,7 +52,7 @@ try:
 except ImportError:
     pass  # OpenTelemetry optional - works without it
 
-from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.cors import CORSMiddleware  # noqa: E402
 
 app.add_middleware(
     CORSMiddleware,
