@@ -558,8 +558,8 @@
     </div>
     <div class="vision-card">
       <span class="step-num">Step 2</span>
-      <h3>10x the Output, Same Team</h3>
-      <p>Instead of one mockup per review cycle, generate <span class="highlight">20 UI variations in the time it takes to write one ticket</span>. PMs describe what they need &mdash; <em>&ldquo;a transaction history table with filters and export&rdquo;</em> &mdash; and explore options instantly. Designers focus on the hard UX problems, not pixel-pushing.</p>
+      <h3>More Output, Same Team</h3>
+      <p>Instead of one mockup per review cycle, generate <span class="highlight">several UI variations to compare</span>. PMs describe what they need &mdash; <em>&ldquo;a transaction history table with filters and export&rdquo;</em> &mdash; and explore options instantly. Designers focus on the hard UX problems, not pixel-pushing.</p>
     </div>
     <div class="vision-card">
       <span class="step-num">Step 3</span>
@@ -597,7 +597,7 @@
         <tr><th>Without</th><th>With Enterprise Playground</th></tr>
       </thead>
       <tbody>
-        <tr><td>1 mockup per review cycle</td><td>20+ variations before the meeting ends</td></tr>
+        <tr><td>1 mockup per review cycle</td><td>Several variations to compare</td></tr>
         <tr><td>Idea &rarr; visual: days of handoff</td><td>Idea &rarr; working HTML: seconds</td></tr>
         <tr><td>Designers pixel-push boilerplate</td><td>Designers focus on UX strategy &amp; hard problems</td></tr>
         <tr><td>Developers write UI scaffolding</td><td>Developers build business logic &amp; integrations</td></tr>
@@ -643,7 +643,7 @@
     <div class="feature-card" onclick="openModal('cache')">
       <div class="icon-row">
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
-        <h3>Semantic Caching</h3>
+        <h3>Prompt Caching</h3>
       </div>
       <p>SequenceMatcher-based dedup &mdash; identical prompts return instantly, saving 100% of tokens</p>
       <div class="click-hint"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg> Click to see in action</div>
@@ -789,11 +789,11 @@ HIT| MISS
 <div class="section">
   <h2>Results</h2>
   <div class="results-grid">
-    <div class="result-card"><div class="value">95.8%</div><div class="label">Router Accuracy</div></div>
-    <div class="result-card"><div class="value">85%</div><div class="label">Training Loss Reduction</div></div>
+    <div class="result-card"><div class="value">95.8%</div><div class="label">Token Accuracy (7B fine-tune)</div></div>
+    <div class="result-card"><div class="value">81.6%</div><div class="label">Training Loss Reduction</div></div>
     <div class="result-card"><div class="value">10.5 GB</div><div class="label">VRAM Budget (65.6%)</div></div>
-    <div class="result-card"><div class="value">~35%</div><div class="label">Cache Hit Rate</div></div>
-    <div class="result-card"><div class="value">2-4s</div><div class="label">Generation Speed</div></div>
+    <div class="result-card"><div class="value">30-50%</div><div class="label">Input Token Compression</div></div>
+    <div class="result-card"><div class="value">8-25s</div><div class="label">Typical Generate Step</div></div>
     <div class="result-card"><div class="value">30+</div><div class="label">API Endpoints</div></div>
   </div>
 </div>
@@ -803,11 +803,11 @@ HIT| MISS
   <div class="features">
     <div class="feature-card" style="cursor:default;" onmouseover="" onclick="">
       <h3>Backend</h3>
-      <p>Python 3.11+ / FastAPI / Ollama / ChromaDB / UMAP / Plotly.js / Playwright / PyTorch + PEFT / SQLite</p>
+      <p>Python 3.12+ / FastAPI / Ollama / ChromaDB / UMAP / Plotly.js / Playwright / PyTorch + PEFT / SQLite</p>
     </div>
     <div class="feature-card" style="cursor:default;" onmouseover="" onclick="">
       <h3>Frontend</h3>
-      <p>Next.js 15 / TypeScript strict / Tailwind CSS + shadcn/ui / Zustand / TanStack Query / Zod</p>
+      <p>Next.js 16 / TypeScript strict / Tailwind CSS + shadcn/ui / Zustand / TanStack Query / Zod</p>
     </div>
     <div class="feature-card" style="cursor:default;" onmouseover="" onclick="">
       <h3>Testing</h3>
@@ -841,15 +841,15 @@ const featureData = {
     screenshot: 'screenshots/light-data-rag-tab.png'
   },
   'cache': {
-    title: 'Semantic Caching',
+    title: 'Prompt Caching',
     icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>',
-    explanation: '<strong>Ask the same thing twice, get it instantly.</strong> The caching layer uses SequenceMatcher to detect semantically similar prompts. If someone already generated "a login form with email and password," a near-identical request returns the cached result in milliseconds — zero tokens consumed, zero GPU time. At ~35% hit rate in production use, this effectively makes a third of all generations free. Cached items show a CACHE badge in the Gallery for transparency.',
+    explanation: '<strong>Ask the same thing twice, get it instantly.</strong> The caching layer uses SequenceMatcher to detect near-identical prompts by string similarity. If someone already generated "a login form with email and password," a near-identical request returns the cached result in milliseconds — zero tokens consumed, zero GPU time. Cached items show a CACHE badge in the Gallery for transparency.',
     screenshot: 'screenshots/light-gallery-tab.png'
   },
   'router': {
     title: 'Smart Routing',
     icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>',
-    explanation: '<strong>Right model for the right job, automatically.</strong> Not every request needs the full 14B model. The smart router uses keyword detection and a 3B LLM classifier (95.8% accuracy) to decide: code generation requests go to the 14B model with full RAG context, while simple text/chat queries get handled directly by the lightweight 3B. This preserves GPU resources for the work that actually needs them. The Agent tab shows router decisions, model distribution, and token economy in real-time.',
+    explanation: '<strong>Right model for the right job, automatically.</strong> Not every request needs the full 14B model. The smart router uses keyword detection and a 3B LLM classifier to decide: code generation requests go to the 14B model with full RAG context, while simple text/chat queries get handled directly by the lightweight 3B. This preserves GPU resources for the work that actually needs them. The Agent tab shows router decisions, model distribution, and token economy in real-time.',
     screenshot: 'screenshots/light-agent-tab.png'
   },
   'embeddings': {
@@ -867,7 +867,7 @@ const featureData = {
   'qlora': {
     title: 'QLoRA Fine-Tuning',
     icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/><path d="M2 20h20"/></svg>',
-    explanation: '<strong>Make the model yours.</strong> The built-in QLoRA pipeline (LoRA rank=32) lets you fine-tune the 14B model on your own enterprise UI data. The workflow: prepare training datasets from scraped UIs with automatic quality scoring, train LoRA adapters (works on an A100 at $1-2/hr on RunPod), then merge and deploy directly to Ollama. The Observatory tab tracks the full training lifecycle — loss curves, adapter registry, and deployment status. This is how the model goes from generic code generation to understanding <em>your</em> specific design system.',
+    explanation: '<strong>Make the model yours.</strong> The built-in QLoRA pipeline (LoRA rank=32) lets you fine-tune the 14B model on your own enterprise UI data. The workflow: prepare training datasets from scraped UIs with automatic quality scoring, train LoRA adapters (locally or on a rented GPU), then merge and deploy directly to Ollama. The Observatory tab tracks the full training lifecycle — loss curves, adapter registry, and deployment status. This is how the model goes from generic code generation to understanding <em>your</em> specific design system.',
     screenshot: 'screenshots/light-observatory-tab.png'
   },
   'scraper': {

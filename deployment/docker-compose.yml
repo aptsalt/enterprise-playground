@@ -48,7 +48,10 @@ services:
         echo '' && echo 'Router model ready.' &&
         echo 'Pulling generator model (14B)...' &&
         curl -sf http://ollama:11434/api/pull -d '{\"name\":\"${GENERATOR_MODEL:-qwen2.5-coder:14b}\"}' &&
-        echo '' && echo 'Both models ready!'
+        echo '' && echo 'Generator model ready.' &&
+        echo 'Pulling embedding model (RAG)...' &&
+        curl -sf http://ollama:11434/api/pull -d '{\"name\":\"${RAG_EMBED_MODEL:-nomic-embed-text}\"}' &&
+        echo '' && echo 'All models ready!'
       "
 
   webapp:

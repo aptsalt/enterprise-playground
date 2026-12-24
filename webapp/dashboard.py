@@ -473,7 +473,7 @@ code {{ background: #f5f1ec !important; color: #9a5b2f; }}
         <div class="bg-white rounded-xl border border-gray-200 p-4">
             <div class="flex items-center gap-2 mb-3">
                 <div class="w-8 h-8 rounded-lg bg-blue-100 flex items-center justify-center text-blue-400 text-sm">6</div>
-                <div><div class="text-sm font-medium text-gray-800">Cache</div><div class="text-[10px] text-gray-500">Semantic similarity matching</div></div>
+                <div><div class="text-sm font-medium text-gray-800">Cache</div><div class="text-[10px] text-gray-500">String similarity matching</div></div>
             </div>
             <div class="text-xs text-gray-400">SequenceMatcher fuzzy matching (0.85 threshold). Avoids regeneration for similar prompts. 7-day TTL with LRU eviction.</div>
             <div id="phase-cache-count" class="text-lg font-bold text-blue-400 mt-2">--</div>
