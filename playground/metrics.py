@@ -5,10 +5,8 @@ Tracks per-generation metrics and aggregates for the dashboard.
 Stores everything in SQLite alongside the existing cache DB.
 """
 
-import json
 import sqlite3
 import subprocess
-import time
 import sys
 from pathlib import Path
 from datetime import datetime, timedelta

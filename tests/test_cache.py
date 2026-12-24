@@ -1,83 +1,63 @@
 """Tests for the semantic response cache."""
 
 import sys
-import time
 from pathlib import Path
 
 import pytest
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from playground.cache import ResponseCache
+import playground.cache as cache_module
+from playground.cache import PlaygroundCache
 
 
-class TestResponseCache:
-    """Test semantic caching behavior."""
+@pytest.fixture
+def cache(tmp_path, monkeypatch):
+    monkeypatch.setattr(cache_module, "CACHE_DIR", tmp_path)
+    monkeypatch.setattr(cache_module, "CACHE_ENABLED", True)
+    return PlaygroundCache()
 
-    def setup_method(self):
-        self.cache = ResponseCache.__new__(ResponseCache)
-        self.cache._entries = {}
-        self.cache._access_order = []
-        self.cache.cache_dir = Path("/tmp/test_cache")
-        self.cache.similarity_threshold = 0.85
-        self.cache.max_size_mb = 500
-        self.cache._total_requests = 0
-        self.cache._cache_hits = 0
-        self.cache._tokens_saved = 0
 
-    def test_exact_match(self):
-        key = "create a banking dashboard"
-        self.cache._entries[key] = {
-            "prompt": key,
-            "html": "<div>test</div>",
-            "playground_id": "pg-001",
-            "created": time.time(),
-            "tokens": 100,
-        }
-        result = self.cache.lookup(key)
-        assert result is not None
-        assert result["playground_id"] == "pg-001"
+def store(cache, tmp_path, prompt, playground_id):
+    html = tmp_path / f"{playground_id}.html"
+    html.write_text("<div>test</div>", encoding="utf-8")
+    cache.put(prompt, "banking", playground_id, str(html))
 
-    def test_cache_miss(self):
-        result = self.cache.lookup("nonexistent prompt")
-        assert result is None
 
-    def test_stats_tracking(self):
-        self.cache._total_requests = 100
-        self.cache._cache_hits = 35
-        stats = self.cache.stats()
-        assert stats["total_requests"] == 100
-        assert stats["cache_hits"] == 35
-        assert stats["hit_rate"] == "35.0%"
+def test_exact_match(cache, tmp_path):
+    store(cache, tmp_path, "create a banking dashboard", "pg-001")
+    result = cache.get("create a banking dashboard")
+    assert result["playground_id"] == "pg-001"
+    assert result["similarity"] == 1.0
 
-    def test_clear(self):
-        self.cache._entries["test"] = {"html": "x"}
-        self.cache.clear()
-        assert len(self.cache._entries) == 0
-        assert self.cache._cache_hits == 0
 
-    def test_similar_prompt_match(self):
-        key = "create a banking dashboard for personal accounts"
-        self.cache._entries[key] = {
-            "prompt": key,
-            "html": "<div>banking</div>",
-            "playground_id": "pg-002",
-            "created": time.time(),
-            "tokens": 150,
-        }
-        similar = "create a banking dashboard for personal account"
-        result = self.cache.lookup(similar)
-        assert result is not None
+def test_cache_miss(cache):
+    assert cache.get("nonexistent prompt") is None
 
-    def test_dissimilar_prompt_no_match(self):
-        key = "create a banking dashboard"
-        self.cache._entries[key] = {
-            "prompt": key,
-            "html": "<div>x</div>",
-            "playground_id": "pg-003",
-            "created": time.time(),
-            "tokens": 100,
-        }
-        dissimilar = "explain mortgage amortization schedule"
-        result = self.cache.lookup(dissimilar)
-        assert result is None
+
+def test_stats_tracking(cache, tmp_path):
+    store(cache, tmp_path, "create a banking dashboard", "pg-001")
+    cache.get("create a banking dashboard")
+    cache.get("explain mortgage amortization schedule")
+    stats = cache.stats()
+    assert stats["hits"] == 1
+    assert stats["misses"] == 1
+    assert stats["hit_rate"] == "50.0%"
+
+
+def test_clear(cache, tmp_path):
+    store(cache, tmp_path, "create a banking dashboard", "pg-001")
+    cache.clear()
+    assert cache.stats()["entries"] == 0
+    assert cache.get("create a banking dashboard") is None
+
+
+def test_similar_prompt_match(cache, tmp_path):
+    store(cache, tmp_path, "create a banking dashboard for personal accounts", "pg-002")
+    result = cache.get("create a banking dashboard for personal account")
+    assert result["playground_id"] == "pg-002"
+
+
+def test_dissimilar_prompt_no_match(cache, tmp_path):
+    store(cache, tmp_path, "create a banking dashboard", "pg-003")
+    assert cache.get("explain mortgage amortization schedule") is None

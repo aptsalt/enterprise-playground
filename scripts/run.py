@@ -31,7 +31,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 from config import (
     OLLAMA_HOST, GENERATOR_MODEL, ROUTER_MODEL,
     APP_HOST, APP_PORT,
-    STRUCTURED_DIR, GENERATED_DIR, RAW_DIR, SCREENSHOTS_DIR, CACHE_DIR,
+    STRUCTURED_DIR, GENERATED_DIR, RAW_DIR, SCREENSHOTS_DIR,
 )
 
 console = Console()
@@ -49,7 +49,7 @@ def setup():
     console.print("[bold]Setting up dual-model architecture...[/bold]")
     console.print(f"  Generator: {GENERATOR_MODEL} (~8.5GB)")
     console.print(f"  Router:    {ROUTER_MODEL} (~2GB)")
-    console.print(f"  Total VRAM: ~10.5GB (fits in 16GB 4090)\n")
+    console.print("  Total VRAM: ~10.5GB (fits in 16GB 4090)\n")
 
     for model in [ROUTER_MODEL, GENERATOR_MODEL]:
         console.print(f"[cyan]Pulling {model}...[/cyan]")
@@ -140,7 +140,7 @@ def generate(prompt, style, force):
                 console.print(f"  [cyan]Cache hit[/cyan] (similarity: {meta.get('similarity', 1.0):.0%})")
             else:
                 console.print(f"  Model: {meta.get('model', 'unknown')}")
-            console.print(f"  Open: python scripts/run.py serve")
+            console.print("  Open: python scripts/run.py serve")
         elif result.get("text"):
             console.print(f"\n[yellow]Routed to 3B ({result.get('task_type', 'chat')}):[/yellow]")
             console.print(result["text"])
@@ -174,7 +174,7 @@ def serve(host, port):
     import uvicorn
     h = host or APP_HOST
     p = port or APP_PORT
-    console.print(f"[bold green]Enterprise Playground v2[/bold green]")
+    console.print("[bold green]Enterprise Playground v2[/bold green]")
     console.print(f"  URL: http://{h}:{p}")
     console.print(f"  Generator: {GENERATOR_MODEL}")
     console.print(f"  Router: {ROUTER_MODEL}")

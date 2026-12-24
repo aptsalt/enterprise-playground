@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -24,44 +25,45 @@ const CATEGORY_COLORS: Record<string, string> = {
   default: "#6b7280",
 };
 
+async function fetchEmbeddings(): Promise<EmbeddingPoint[]> {
+  try {
+    const res = await fetch("/api/observatory/embedding-coords");
+    if (!res.ok) throw new Error("Failed to fetch embeddings");
+    return (await res.json()) as EmbeddingPoint[];
+  } catch {
+    // Generate demo data if backend endpoint not available
+    const demo: EmbeddingPoint[] = [];
+    const categories = Object.keys(CATEGORY_COLORS).filter((c) => c !== "default");
+    for (let i = 0; i < 120; i++) {
+      const cat = categories[i % categories.length];
+      const cx = (categories.indexOf(cat) % 3) * 0.3 + 0.15;
+      const cy = Math.floor(categories.indexOf(cat) / 3) * 0.4 + 0.2;
+      demo.push({
+        id: `chunk-${i}`,
+        x: cx + (Math.random() - 0.5) * 0.2,
+        y: cy + (Math.random() - 0.5) * 0.2,
+        category: cat,
+        content: `${cat} workflow chunk #${i}: Sample content about ${cat} banking services and features.`,
+      });
+    }
+    return demo;
+  }
+}
+
+const NO_POINTS: EmbeddingPoint[] = [];
+
 export function EmbeddingVisualizer() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [points, setPoints] = useState<EmbeddingPoint[]>([]);
   const [selected, setSelected] = useState<EmbeddingPoint | null>(null);
-  const [loading, setLoading] = useState(false);
-
-  const fetchEmbeddings = useCallback(async () => {
-    setLoading(true);
-    try {
-      const res = await fetch("/api/observatory/embedding-coords");
-      if (!res.ok) throw new Error("Failed to fetch embeddings");
-      const data: EmbeddingPoint[] = await res.json();
-      setPoints(data);
-    } catch {
-      // Generate demo data if backend endpoint not available
-      const demo: EmbeddingPoint[] = [];
-      const categories = Object.keys(CATEGORY_COLORS).filter((c) => c !== "default");
-      for (let i = 0; i < 120; i++) {
-        const cat = categories[i % categories.length];
-        const cx = (categories.indexOf(cat) % 3) * 0.3 + 0.15;
-        const cy = Math.floor(categories.indexOf(cat) / 3) * 0.4 + 0.2;
-        demo.push({
-          id: `chunk-${i}`,
-          x: cx + (Math.random() - 0.5) * 0.2,
-          y: cy + (Math.random() - 0.5) * 0.2,
-          category: cat,
-          content: `${cat} workflow chunk #${i}: Sample content about ${cat} banking services and features.`,
-        });
-      }
-      setPoints(demo);
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    fetchEmbeddings();
-  }, [fetchEmbeddings]);
+  const {
+    data: points = NO_POINTS,
+    isFetching: loading,
+    refetch,
+  } = useQuery({
+    queryKey: ["embedding-coords"],
+    queryFn: fetchEmbeddings,
+    staleTime: Infinity,
+  });
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -151,7 +153,7 @@ export function EmbeddingVisualizer() {
             <Badge variant="secondary" className="text-[10px]">
               {points.length} chunks
             </Badge>
-            <Button size="sm" variant="outline" onClick={fetchEmbeddings} disabled={loading}>
+            <Button size="sm" variant="outline" onClick={() => void refetch()} disabled={loading}>
               {loading ? "Loading..." : "Refresh"}
             </Button>
           </div>

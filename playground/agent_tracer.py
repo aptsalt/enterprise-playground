@@ -16,7 +16,6 @@ Stored in SQLite alongside existing metrics DB.
 
 import json
 import sqlite3
-import time
 import uuid
 import sys
 from pathlib import Path

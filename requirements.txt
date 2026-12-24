@@ -1,35 +1,36 @@
 # === Core ===
-fastapi==0.115.6
-uvicorn[standard]==0.34.0
-pydantic==2.10.4
-python-dotenv==1.0.1
-httpx==0.28.1
+fastapi==0.168.4
+uvicorn[standard]==0.58.0
+pydantic==2.14.4
+python-dotenv==1.2.4
+httpx==0.29.0
 
 # === Scraping ===
-playwright==1.49.1
-beautifulsoup4==4.12.3
-lxml==5.3.0
+playwright==1.66.1
+beautifulsoup4==4.15.0
+lxml==6.2.1
 
 # === LLM Integration ===
-ollama==0.4.7
+ollama==0.6.5
 
 # === RAG / Embeddings ===
-chromadb==0.5.23
+chromadb==1.5.9
+umap-learn==0.6.1
 
 # === Utilities ===
-aiofiles==24.1.0
-rich==13.9.4
-click==8.1.8
-pyyaml==6.0.2
+aiofiles==25.1.0
+rich==15.0.0
+click==8.5.1
+pyyaml==6.0.5
 
 # === Testing ===
-pytest==8.3.4
-pytest-asyncio==0.24.0
+pytest==9.2.0
+pytest-asyncio==1.5.0
 
 # === Observability ===
-opentelemetry-api==1.29.0
-opentelemetry-sdk==1.29.0
-opentelemetry-instrumentation-fastapi==0.50b0
+opentelemetry-api==1.46.2
+opentelemetry-sdk==1.46.2
+opentelemetry-instrumentation-fastapi==0.67b2
 
 # === Fine-Tuning (install on GPU machine only) ===
 # pip install -r requirements-gpu.txt

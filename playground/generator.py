@@ -16,7 +16,6 @@ Token budget per generation:
   - Total: ~3500-5500 tokens vs old ~20,000+
 """
 
-import asyncio
 import json
 import re
 import hashlib
@@ -30,9 +29,9 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 from config import (
     OLLAMA_HOST, GENERATOR_MODEL, GENERATOR_TEMPERATURE,
     GENERATOR_MAX_TOKENS, GENERATOR_CTX_SIZE,
-    GENERATED_DIR, STRUCTURED_DIR, RAG_ENABLED, METRICS_ENABLED,
+    GENERATED_DIR, STRUCTURED_DIR,
 )
-from playground.router import RequestRouter, RoutedRequest, TaskType, GENERATOR_SYSTEM
+from playground.router import RequestRouter, TaskType, GENERATOR_SYSTEM
 from playground.cache import PlaygroundCache
 from playground.template import wrap_in_playground
 from playground.rag import RAGStore

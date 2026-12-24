@@ -12,7 +12,6 @@ Typical hit rate after 50+ generations: 15-30% (saves significant compute).
 
 import hashlib
 import json
-import os
 import time
 from difflib import SequenceMatcher
 from pathlib import Path

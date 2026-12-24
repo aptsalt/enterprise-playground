@@ -63,7 +63,9 @@ class RAGStore:
             client = self._get_client()
             embed_fn = self._get_embed_fn()
 
-            class EmbedAdapter:
+            from chromadb import EmbeddingFunction
+
+            class EmbedAdapter(EmbeddingFunction):
                 """Adapter to match ChromaDB's EmbeddingFunction protocol."""
                 def __init__(self, fn):
                     self._fn = fn
@@ -151,7 +153,7 @@ class RAGStore:
                     chunks_added += 1
 
                 ingested += 1
-            except Exception as e:
+            except Exception:
                 continue
 
         return {

@@ -9,7 +9,6 @@ Usage:
     python -m scripts.validate_playgrounds --fix
 """
 
-import json
 import re
 import sys
 from pathlib import Path

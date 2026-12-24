@@ -48,3 +48,10 @@ tmp_*
 
 # Logs
 *.log
+
+# Runtime feedback log written by the web app
+/cache/
+
+# Tool caches
+.ruff_cache/
+.pytest_cache/

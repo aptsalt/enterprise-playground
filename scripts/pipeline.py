@@ -12,7 +12,6 @@ Usage:
 
 import subprocess
 import sys
-import json
 from pathlib import Path
 from datetime import datetime
 
@@ -22,7 +21,6 @@ from rich.console import Console
 sys.path.insert(0, str(Path(__file__).parent.parent))
 from config import (
     STRUCTURED_DIR, GENERATED_DIR, DATA_DIR,
-    DISCOVER_MAX_PAGES,
 )
 
 console = Console()
@@ -41,7 +39,7 @@ def run_step(name: str, cmd: list[str], timeout: int = 600) -> bool:
             cwd=str(Path(__file__).parent.parent),
         )
         if result.returncode == 0:
-            console.print(f"  [green]PASSED[/green]")
+            console.print("  [green]PASSED[/green]")
             return True
         else:
             console.print(f"  [red]FAILED (exit code {result.returncode})[/red]")
@@ -203,7 +201,7 @@ def full(target_examples, max_pages, train_local, skip_scrape, skip_generate):
     # Summary
     elapsed = datetime.now() - start_time
     console.print(f"\n[bold green]{'='*60}[/bold green]")
-    console.print(f"[bold green]  PIPELINE COMPLETE[/bold green]")
+    console.print("[bold green]  PIPELINE COMPLETE[/bold green]")
     console.print(f"[bold green]{'='*60}[/bold green]")
     console.print(f"  Duration: {elapsed}")
 
