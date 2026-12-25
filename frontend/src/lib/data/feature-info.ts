@@ -30,7 +30,6 @@ export const FEATURE_INFO: Record<string, FeatureInfo> = {
       "Stage 1: Keyword scan checks for code-specific terms (HTML, CSS, component, layout, etc.)",
       "Stage 2: The 3B model classifies ambiguous prompts as 'code' or 'text'",
       "Code prompts route to the 14B generator; text prompts go to the 3B model",
-      "Achieves 95.8% routing accuracy across mixed workloads",
     ],
     example: {
       scenario: "You type \"What does flexbox do?\" — a text question, not a code request.",
