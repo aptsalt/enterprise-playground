@@ -89,7 +89,7 @@ Browser (Next.js)                    Backend (FastAPI)              GPU (RTX 409
 ### QLoRA Fine-Tuning Pipeline
 - 4-bit quantization (NF4) with double quantization
 - LoRA rank 32, alpha 64, targeting all attention + MLP projections
-- Training loss: **2.85 -> 0.42** (85% reduction over 3 epochs)
+- Training loss: **0.891 -> 0.164** over 3 epochs in the one logged run ([RESULTS.md](RESULTS.md); data and adapter not committed)
 - Adapter merge + Ollama deployment in single script
 - Quality scoring (1-5) with automatic 90/10 train/val split
 
@@ -170,11 +170,7 @@ Browser (Next.js)                    Backend (FastAPI)              GPU (RTX 409
 | Unit Tests | 38+ (Vitest) + 15+ (pytest) |
 | E2E Tests | 7 scenarios (Playwright) |
 | Storybook Stories | 8 stories across 5 components |
-| Cache Hit Rate | 35% (semantic similarity) |
-| Training Loss Reduction | 85% (2.85 -> 0.42) |
 | VRAM Budget | 10.5GB / 16GB (65% utilization) |
-| Token Savings (Router) | 60-70% via keyword-first routing |
-| Router Accuracy | 95.8% task classification |
 
 ---
 
