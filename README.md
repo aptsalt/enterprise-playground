@@ -6,7 +6,7 @@
 
 | Generate | Gallery |
 |----------|---------|
-| ![Generate](docs/screenshots/02-generate-tab.png) | ![Gallery](docs/screenshots/06-playground-open.png) |
+| ![Generate](docs/screenshots/02-generate-tab.png) | ![Gallery](docs/screenshots/light-gallery-tab.png) |
 
 | ML Metrics | Data & RAG |
 |------------|------------|
@@ -16,7 +16,7 @@
 |----------|--------------------------|
 | ![Pipeline](docs/screenshots/05-pipeline-tab.png) | ![Playground](docs/screenshots/06-playground-open.png) |
 
----
+Project page: <https://aptsalt.github.io/enterprise-playground/>
 
 ---
 
@@ -161,7 +161,7 @@ enterprise-playground/
 |-- frontend/                     # React/Next.js Dashboard
 |   |-- src/
 |   |   |-- app/                  # Next.js App Router
-|   |   |-- components/           # 8 tab component groups + ui/layout
+|   |   |-- components/           # 7 tab component groups + ui/layout
 |   |   |-- lib/                  # Schemas, store, hooks, utils
 |   |   +-- __tests__/            # Vitest + Playwright tests
 |   +-- next.config.ts
@@ -207,7 +207,8 @@ enterprise-playground/
 |   |-- test_api.py
 |   |-- test_cache.py
 |   |-- test_rag.py
-|   +-- test_router.py
+|   |-- test_router.py
+|   +-- test_observability.py  # Agent tracer + metrics collector
 |
 +-- docs/                         # Documentation
     |-- ARCHITECTURE.md
