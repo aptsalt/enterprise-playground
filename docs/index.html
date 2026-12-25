@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Enterprise Playground — Low-Cost Vibe Coding for Enterprise UI</title>
-  <meta name="description" content="Train local LLMs on real enterprise UIs, then let product managers vibe-code production interfaces. Zero API costs. One GPU. Future-proof for AI agents.">
+  <meta name="description" content="A proof of concept: capture real banking pages, retrieve them as context, and generate HTML prototypes with local LLMs on one GPU. No per-token API fees.">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -517,7 +517,7 @@
 
 <div class="hero">
   <h1>Enterprise Playground</h1>
-  <p class="subtitle">Train local LLMs on real enterprise UIs, then let product managers vibe-code production interfaces. Zero API costs. One GPU. Future-proof for AI agents.</p>
+  <p class="subtitle">A proof of concept: capture real banking pages, retrieve them as context, and generate HTML prototypes with local LLMs on one GPU. No per-token API fees.</p>
 
   <div class="tags">
     <span class="tag">Python</span>
@@ -564,7 +564,7 @@
     <div class="vision-card">
       <span class="step-num">Step 3</span>
       <h3>Collapse the Feedback Loop</h3>
-      <p>The idea-to-visual gap goes from <span class="highlight">days to seconds</span>. Stakeholders see working HTML prototypes instead of static mockups. Iterate in real-time during the meeting, not after. The team spends less time waiting and more time <span class="highlight">making decisions that matter</span>.</p>
+      <p>The idea-to-visual gap goes from <span class="highlight">a design handoff to a single prompt</span>. Stakeholders see working HTML prototypes instead of static mockups. Iterate in real-time during the meeting, not after. The team spends less time waiting and more time <span class="highlight">making decisions that matter</span>.</p>
     </div>
     <div class="vision-card">
       <span class="step-num">Step 4</span>
@@ -578,7 +578,7 @@
     <div class="future-timeline">
       <div class="future-step">
         <div class="label">Today</div>
-        <div class="desc">PMs generate UI drafts in seconds, iterate with the team in real-time</div>
+        <div class="desc">PMs generate UI drafts from a prompt and iterate with the team</div>
       </div>
       <div class="future-step">
         <div class="label">Next</div>
@@ -598,11 +598,11 @@
       </thead>
       <tbody>
         <tr><td>1 mockup per review cycle</td><td>Several variations to compare</td></tr>
-        <tr><td>Idea &rarr; visual: days of handoff</td><td>Idea &rarr; working HTML: seconds</td></tr>
+        <tr><td>Idea &rarr; visual: days of handoff</td><td>Idea &rarr; working HTML from one prompt</td></tr>
         <tr><td>Designers pixel-push boilerplate</td><td>Designers focus on UX strategy &amp; hard problems</td></tr>
         <tr><td>Developers write UI scaffolding</td><td>Developers build business logic &amp; integrations</td></tr>
-        <tr><td>Per-token cloud API fees</td><td>Unlimited local inference at $0/token</td></tr>
-        <tr><td>Feedback loops span multiple sprints</td><td>Iterate live, ship the same day</td></tr>
+        <tr><td>Per-token cloud API fees</td><td>Local inference with no per-token fee</td></tr>
+        <tr><td>Feedback loops span multiple sprints</td><td>Iterate on a prototype in the same session</td></tr>
       </tbody>
     </table>
   </div>
@@ -645,7 +645,7 @@
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
         <h3>Prompt Caching</h3>
       </div>
-      <p>SequenceMatcher-based dedup &mdash; identical prompts return instantly, saving 100% of tokens</p>
+      <p>SequenceMatcher-based dedup &mdash; repeated prompts are served from the cache without calling a model</p>
       <div class="click-hint"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg> Click to see in action</div>
     </div>
 
@@ -746,7 +746,7 @@ HIT| MISS
    | +----+-----+
    |      v
    | +----------+
-   | |3B Compress| &lt;-- Saves 30-50% input tokens
+   | |3B Compress| &lt;-- summarises workflow context
    | +----+-----+
    |      v
    | +----------+
@@ -787,14 +787,14 @@ HIT| MISS
 </div>
 
 <div class="section">
-  <h2>Results</h2>
+  <h2>At a Glance</h2>
   <div class="results-grid">
-    <div class="result-card"><div class="value">95.8%</div><div class="label">Token Accuracy (7B fine-tune)</div></div>
-    <div class="result-card"><div class="value">81.6%</div><div class="label">Training Loss Reduction</div></div>
-    <div class="result-card"><div class="value">10.5 GB</div><div class="label">VRAM Budget (65.6%)</div></div>
-    <div class="result-card"><div class="value">30-50%</div><div class="label">Input Token Compression</div></div>
-    <div class="result-card"><div class="value">8-25s</div><div class="label">Typical Generate Step</div></div>
-    <div class="result-card"><div class="value">30+</div><div class="label">API Endpoints</div></div>
+    <div class="result-card"><div class="value">95.8%</div><div class="label">Token Accuracy, one 7B QLoRA run (194 examples, not reproducible from this repo)</div></div>
+    <div class="result-card"><div class="value">81.6%</div><div class="label">Training Loss Reduction in that run (0.891 to 0.164)</div></div>
+    <div class="result-card"><div class="value">10.5 GB</div><div class="label">Planned VRAM Budget of 16 GB (configured, not measured)</div></div>
+    <div class="result-card"><div class="value">3</div><div class="label">Local Models via Ollama</div></div>
+    <div class="result-card"><div class="value">8</div><div class="label">Dashboard Tabs</div></div>
+    <div class="result-card"><div class="value">36</div><div class="label">FastAPI Routes</div></div>
   </div>
 </div>
 
